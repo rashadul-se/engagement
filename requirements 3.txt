@@ -1,0 +1,6 @@
+streamlit==1.40.0
+requests>=2.31
+pandas==2.2.3
+seaborn==0.13.2
+matplotlib==3.9.2
+textblob==0.18.0

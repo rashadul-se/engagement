@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: bluesky-content-analytics
+    runtime: python
+    plan: free
+    buildCommand: >
+      pip install -r requirements.txt &&
+      python -m textblob.download_corpora lite
+    startCommand: >
+      streamlit run bluesky_analytics_app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+    envVars:
+      - key: BSKY_HANDLE
+        sync: false
+      - key: BSKY_APP_PASSWORD
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9
